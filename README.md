@@ -24,7 +24,7 @@
 I'm **Youssef Boughanmi**, a **Junior Machine Learning & Data Engineer** focused on building end-to-end AI systems, predictive modeling pipelines, and robust data architectures. My work bridges classical machine learning with practical data engineering—ensuring models are backed by clean pipelines, automated testing, and reproducible deployments.
 
 ### 🔍 What I Do
-- **Data Engineering & Orchestration**: Automated ETL pipelines, Airflow DAGs, Medallion Architecture, and DuckDB OLAP warehousing.
+- **Data Engineering & Lakehouse Architecture**: Automated ETL pipelines, Airflow DAGs, DuckDB/DuckLake storage, dbt transformations, and Medallion Architecture.
 - **Machine Learning & AI**: Time-series forecasting, anomaly detection, feature engineering, and model optimization.
 - **Generative AI & LLMOps**: Local RAG applications, vector search (ChromaDB), and local LLM execution via Ollama.
 - **DevOps & Containerization**: Dockerized workflows, CI/CD with GitHub Actions, and stream deployments.
@@ -41,19 +41,27 @@ I'm **Youssef Boughanmi**, a **Junior Machine Learning & Data Engineer** focused
 
 **Data Engineering & Architecture**
 - ETL Pipeline Orchestration (Apache Airflow, Python)
-- Data Warehousing & Medallion Architecture (Bronze, Silver, Gold layers)
+- Lakehouse & Data Warehousing (DuckDB, DuckLake, dbt, Medallion Architecture: Bronze, Silver, Gold)
 - SQL Server, T-SQL, Star Schema modeling, window functions (`ROW_NUMBER()`, `LEAD()`)
-- Automated Data Validation & Testing (Pytest)
+- Automated Data Validation & Testing (68 dbt tests, Pytest, snapshot time travel)
 
 **Software Engineering & DevOps**
 - Python, C, Bash, SQL, JavaScript
 - Docker Containerization & Hardware Profile Simulation
-- CI/CD Pipelines (GitHub Actions)
+- CI/CD Pipelines (GitHub Actions, Ruff)
 - Interactive Dashboard Development (Streamlit, Plotly, Render)
 
 ---
 
 ## 🚀 Flagship Production Projects
+
+### 🏞️ **RetailLakehouse — End-to-End Lakehouse Analytics Platform**
+> *Local Bronze/Silver/Gold lakehouse with DuckLake time travel and dbt testing*
+- Built a local, zero-cost lakehouse on the Olist Brazilian e-commerce dataset (~100K orders), loading 9 raw CSVs into Parquet and modeling a star schema (`fct_order_items`, `fct_orders`, and 4 dimensions) with dbt.
+- Stored every layer in DuckLake (`data/lakehouse.ducklake` + Parquet snapshots) with read-only dashboard access and versioned time travel.
+- Handled real-world data issues—deduplicating reviews on `(review_id, order_id)`, collapsing 1M+ geolocation rows to 19K zip prefixes, and preserving leading zeros.
+- Verified with 68 dbt tests (including Silver-to-Gold reconciliation), 15 Pytest unit tests, and GitHub Actions CI on synthetic sample data; deployed an anonymized snapshot dashboard on Render ([retaillakehouse.onrender.com](https://retaillakehouse.onrender.com)).
+**Tech:** Python, SQL, DuckDB, DuckLake, dbt, Streamlit, Plotly, Pytest, Ruff, GitHub Actions, Render
 
 ### 📊 **DataFlow — End-to-End Local Data Pipeline & Orchestration**
 > *Automated ETL orchestration and analytical data warehousing*
@@ -115,6 +123,8 @@ I'm **Youssef Boughanmi**, a **Junior Machine Learning & Data Engineer** focused
 ### Data Engineering & Warehousing
 ![Apache Airflow](https://img.shields.io/badge/Apache_Airflow-017CEE?style=for-the-badge&logo=apache-airflow&logoColor=white)
 ![DuckDB](https://img.shields.io/badge/DuckDB-FFF000?style=for-the-badge&logo=duckdb&logoColor=black)
+![DuckLake](https://img.shields.io/badge/DuckLake-0D9488?style=for-the-badge&logo=data&logoColor=white)
+![dbt](https://img.shields.io/badge/dbt-FF694B?style=for-the-badge&logo=dbt&logoColor=white)
 ![SQL Server](https://img.shields.io/badge/SQL_Server-CC2927?style=for-the-badge&logo=microsoft-sql-server&logoColor=white)
 ![ETL](https://img.shields.io/badge/ETL-4B8BBE?style=for-the-badge&logo=data&logoColor=white)
 
@@ -128,6 +138,7 @@ I'm **Youssef Boughanmi**, a **Junior Machine Learning & Data Engineer** focused
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)
 ![Pytest](https://img.shields.io/badge/Pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)
+![Ruff](https://img.shields.io/badge/Ruff-D7FF64?style=for-the-badge&logo=ruff&logoColor=black)
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
 
 ---
@@ -168,7 +179,7 @@ I'm **Youssef Boughanmi**, a **Junior Machine Learning & Data Engineer** focused
 > *"Engineering is not just about making things work — it's about making them reliable, scalable, and meaningful."*
 
 I believe in:
-- **Clean Code**: Writing maintainable, documented, and tested code (`pytest`, CI/CD).
+- **Clean Code**: Writing maintainable, documented, and tested code (`pytest`, `ruff`, CI/CD).
 - **Robust Architecture**: Building resilient data pipelines and clean database schemas.
 - **Practical AI**: Delivering solutions optimized for real-world constraints and hardware limits.
 - **Continuous Growth**: Constantly refining systems for performance and scalability.
